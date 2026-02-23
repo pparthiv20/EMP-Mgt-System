@@ -1,0 +1,362 @@
+/* ===============================
+   RESET + BASE
+================================*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:#050e1c;
+    color:#ffffff;
+    display:flex;
+    min-height:100vh;
+}
+:root{
+   --sidebar-width:240px;
+}
+
+.sidebar{
+   width:var(--sidebar-width);
+}
+
+.main{
+   margin-left:var(--sidebar-width);
+   width:calc(100% - var(--sidebar-width));
+}
+
+/* ===============================
+   PAGE SYSTEM
+================================*/
+.page{
+    display:none;
+    animation:fade .35s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===============================
+   SIDEBAR (COMMON)
+================================*/
+.sidebar{
+    width:240px;
+    height:100vh;
+    background:#041423;
+    padding:25px 18px;
+    position:fixed;
+    left:0;
+    top:0;
+    display:flex;
+    flex-direction:column;
+}
+
+
+.logo{
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:30px;
+}
+
+.logo span{
+    color:#20d4ff;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+/* COMMON AVATAR */
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(45deg,#20d4ff,#2563ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+/* MENU */
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:1;
+}
+
+.menu a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    border-radius:10px;
+    text-decoration:none;
+    color:#a6b3c7;
+    margin-bottom:10px;
+    transition:.25s;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:#0c2a45;
+    color:#20d4ff;
+}
+
+/* LOGOUT BUTTON */
+.logout{
+    margin-top:auto;
+    width:100%;
+}
+
+.logout-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#0a2a44;
+    color:#fff;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.logout-btn:hover{
+    background:#123a5c;
+}
+
+/* ===============================
+   MAIN LAYOUT
+================================*/
+.main{
+    flex:1;
+    padding:30px 40px;
+}
+
+/* COMMON HEADINGS */
+h1{
+    font-size:32px;
+}
+
+.subtitle{
+    color:#94a3b8;
+    margin-top:5px;
+}
+
+/* ===============================
+   COMMON BUTTONS
+================================*/
+.btn{
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:linear-gradient(90deg,#17c6e6,#2563ff);
+    color:#fff;
+}
+
+.btn-dark{
+    background:#1e293b;
+    color:white;
+}
+
+.btn-danger{
+    background:#3b0b12;
+    color:#ff5c5c;
+}
+
+/* ===============================
+   COMMON INPUTS / FILTERS
+================================*/
+.search,
+.filter,
+input,
+select{
+    padding:14px;
+    background:#081a2f;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    color:white;
+    outline:none;
+}
+
+/* ===============================
+   COMMON CARD STYLE
+================================*/
+.ui-card{
+    background:linear-gradient(145deg,#06152b,#020c1f);
+    border-radius:16px;
+    padding:24px;
+    border:1px solid rgba(255,255,255,.05);
+}
+
+/* ===============================
+   BADGES (GLOBAL)
+================================*/
+.badge{
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.badge-success{
+    background:#063b2a;
+    color:#28ff9c;
+}
+
+.badge-warning{
+    background:#3a2a05;
+    color:#ffd000;
+}
+
+.badge-danger{
+    background:#2b0f17;
+    color:#ff4d5a;
+}
+
+/* ===============================
+   FLEX HELPERS
+================================*/
+.flex{
+    display:flex;
+}
+
+.flex-between{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.flex-center{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.gap-10{ gap:10px; }
+.gap-20{ gap:20px; }
+.mt-20{ margin-top:20px; }
+.mt-30{ margin-top:30px; }
+/* ===============================
+   PRIMARY ACTION BUTTON
+================================*/
+.create-btn{
+    background:linear-gradient(90deg,#17c6e6,#2563ff);
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .25s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+/* hover */
+.create-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(37,99,255,.35);
+}
+
+/* click */
+.create-btn:active{
+    transform:scale(.97);
+}
+/* PAGE HEADER LAYOUT */
+.task-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap; /* prevents breaking on small screens */
+}
+/* ===== TASK MODAL ===== */
+.task-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+
+.task-modal.active{
+    display:flex;
+}
+
+.task-modal-content{
+    width:600px;
+    background:#071a2e;
+    border-radius:18px;
+    padding:30px;
+    border:1px solid rgba(255,255,255,.08);
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+    from{transform:scale(.9);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close-modal{
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    color:#9fb3c8;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #12324a;
+    background:#08233a;
+    color:white;
+}
+
+.form-row{
+    display:flex;
+    gap:15px;
+}
